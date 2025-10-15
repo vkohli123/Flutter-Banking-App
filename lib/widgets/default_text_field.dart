@@ -8,7 +8,7 @@ import 'package:gap/gap.dart';
 
 class DefaultTextField extends StatelessWidget {
   const DefaultTextField({
-    Key? key,
+    super.key,
     this.focusNode,
     required this.controller,
     required this.title,
@@ -22,7 +22,7 @@ class DefaultTextField extends StatelessWidget {
     this.textInputAction,
     this.enabled,
     this.label
-  }) : super(key: key);
+  });
 
   final FocusNode? focusNode;
   final TextEditingController? controller;

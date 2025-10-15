@@ -11,13 +11,13 @@ class ViewModel extends ChangeNotifier {
     return prefs.getBool('isDark');
   }
 
-  setPref(bool value) async {
+  Future<void> setPref(bool value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool('isDark', value);
     prefs.reload();
   }
 
-  setToDark() async {
+  Future<void> setToDark() async {
     await getPref().then((value) => _isDark = value??false);
     notifyListeners();
   }

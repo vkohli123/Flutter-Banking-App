@@ -10,7 +10,7 @@ import 'package:flutter_banking_app/widgets/my_app_bar.dart';
 import 'package:gap/gap.dart';
 
 class Wallet extends StatelessWidget {
-  const Wallet({Key? key}) : super(key: key);
+  const Wallet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +47,8 @@ class Wallet extends StatelessWidget {
               ),
               CircleAvatar(
                 backgroundColor: Repository.accentColor(context),
-                child: Icon(IconlyBold.Scan, color: Repository.textColor(context)),
                 radius: 23,
+                child: Icon(IconlyBold.Scan, color: Repository.textColor(context)),
               )
             ],
           ),

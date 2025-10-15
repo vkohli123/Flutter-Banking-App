@@ -10,14 +10,13 @@ import 'package:gap/gap.dart';
 import 'dart:math' as math;
 
 class Stats extends StatefulWidget {
-  const Stats({Key? key}) : super(key: key);
+  const Stats({super.key});
 
   @override
   _StatsState createState() => _StatsState();
 }
 
 class _StatsState extends State<Stats> {
-
   bool showAvg = false;
 
   @override
@@ -26,10 +25,11 @@ class _StatsState extends State<Stats> {
     return Scaffold(
       backgroundColor: Repository.bgColor(context),
       appBar: myAppBar(
-          title: 'Stats',
-          implyLeading: false,
-          context: context,
-          hasAction: true),
+        title: 'Stats',
+        implyLeading: false,
+        context: context,
+        hasAction: true,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(15),
         children: <Widget>[
@@ -38,28 +38,34 @@ class _StatsState extends State<Stats> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               color: Repository.accentColor2(context),
-              border: Border.all(color: Repository.accentColor(context))
+              border: Border.all(color: Repository.accentColor(context)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                    padding: const EdgeInsets.fromLTRB(20, 15, 20, 5),
-                    child: Text('Total Balance',
-                        style:
-                            TextStyle(color: Repository.subTextColor(context)))),
+                  padding: const EdgeInsets.fromLTRB(20, 15, 20, 5),
+                  child: Text(
+                    'Total Balance',
+                    style: TextStyle(color: Repository.subTextColor(context)),
+                  ),
+                ),
                 Divider(
                   color: Repository.dividerColor(context),
                   thickness: 2,
                 ),
                 Container(
-                    padding: const EdgeInsets.fromLTRB(20, 25, 20, 30),
-                    child: Text('\$20,000.00 USD',
-                        style: TextStyle(
-                            color: Repository.titleColor(context),
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold))),
+                  padding: const EdgeInsets.fromLTRB(20, 25, 20, 30),
+                  child: Text(
+                    '\$20,000.00 USD',
+                    style: TextStyle(
+                      color: Repository.titleColor(context),
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -70,7 +76,7 @@ class _StatsState extends State<Stats> {
             decoration: BoxDecoration(
               color: Repository.accentColor2(context),
               borderRadius: BorderRadius.circular(100),
-              border: Border.all(color: Repository.accentColor(context))
+              border: Border.all(color: Repository.accentColor(context)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -78,22 +84,32 @@ class _StatsState extends State<Stats> {
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   alignment: Alignment.center,
-                  width: size.width*0.44,
+                  width: size.width * 0.44,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      color: Repository.headerColor(context)),
-                  child: const Text('Income', style: TextStyle(color: Colors.white, fontSize: 18)),
+                    borderRadius: BorderRadius.circular(100),
+                    color: Repository.headerColor(context),
+                  ),
+                  child: const Text(
+                    'Income',
+                    style: TextStyle(color: Colors.white, fontSize: 18),
+                  ),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   alignment: Alignment.center,
                   width: size.width * 0.44,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      color: Colors.transparent),
-                  child: Text('Expenses',
-                      style: TextStyle(
-                          color: Repository.titleColor(context), fontSize: 17, fontWeight: FontWeight.w500)),
+                    borderRadius: BorderRadius.circular(100),
+                    color: Colors.transparent,
+                  ),
+                  child: Text(
+                    'Expenses',
+                    style: TextStyle(
+                      color: Repository.titleColor(context),
+                      fontSize: 17,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -101,10 +117,8 @@ class _StatsState extends State<Stats> {
           const Gap(20),
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(20),
-              ),
-              border: Border.all(color: Repository.accentColor(context))
+              borderRadius: const BorderRadius.all(Radius.circular(20)),
+              border: Border.all(color: Repository.accentColor(context)),
             ),
             child: Column(
               children: [
@@ -117,14 +131,19 @@ class _StatsState extends State<Stats> {
                         children: [
                           CircleAvatar(
                             backgroundColor: Repository.iconColor(context),
-                            child: const Icon(Icons.show_chart_rounded,
-                                color: Colors.orange),
+                            child: const Icon(
+                              Icons.show_chart_rounded,
+                              color: Colors.orange,
+                            ),
                           ),
                           const Gap(6),
                           CircleAvatar(
                             backgroundColor: Repository.iconColor(context),
-                            child: Icon(CupertinoIcons.eye_slash_fill,
-                                color: Repository.titleColor(context), size: 17),
+                            child: Icon(
+                              CupertinoIcons.eye_slash_fill,
+                              color: Repository.titleColor(context),
+                              size: 17,
+                            ),
                           ),
                         ],
                       ),
@@ -140,8 +159,11 @@ class _StatsState extends State<Stats> {
                             const Text('This week',
                                 style: TextStyle(color: Colors.white)),
                             const Gap(8),
-                            Icon(CupertinoIcons.chevron_down,
-                                color: Colors.white.withOpacity(0.8), size: 17)
+                            Icon(
+                              CupertinoIcons.chevron_down,
+                              color: Colors.white.withOpacity(0.8),
+                              size: 17,
+                            ),
                           ],
                         ),
                       ),
@@ -150,9 +172,7 @@ class _StatsState extends State<Stats> {
                 ),
                 AspectRatio(
                   aspectRatio: 1.70,
-                  child: LineChart(
-                    mainData(),
-                  ),
+                  child: LineChart(mainData()),
                 ),
               ],
             ),
@@ -161,23 +181,34 @@ class _StatsState extends State<Stats> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Transactions',
-                  style: TextStyle(
-                      color: Repository.titleColor(context),
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold)),
+              Text(
+                'Transactions',
+                style: TextStyle(
+                  color: Repository.titleColor(context),
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               Row(
                 children: [
-                  Text('View all',
-                      style: TextStyle(
-                          color: Repository.titleColor(context), fontSize: 16)),
+                  Text(
+                    'View all',
+                    style: TextStyle(
+                      color: Repository.titleColor(context),
+                      fontSize: 16,
+                    ),
+                  ),
                   const Gap(3),
                   Transform.rotate(
-                      angle: math.pi,
-                      child: Icon(Icons.keyboard_backspace_rounded,
-                          color: Repository.titleColor(context), size: 18))
+                    angle: math.pi,
+                    child: Icon(
+                      Icons.keyboard_backspace_rounded,
+                      color: Repository.titleColor(context),
+                      size: 18,
+                    ),
+                  ),
                 ],
-              )
+              ),
             ],
           ),
           const Gap(20),
@@ -196,41 +227,51 @@ class _StatsState extends State<Stats> {
                   minVerticalPadding: 20,
                   contentPadding: const EdgeInsets.all(0),
                   leading: Container(
-                      width: 40,
-                      height: 40,
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Repository.accentColor(context),
-                        boxShadow: [
-                          BoxShadow(
-                            offset: const Offset(0, 1),
-                            color: Colors.white.withOpacity(0.1),
-                            blurRadius: 2,
-                            spreadRadius: 1,
-                          )
-                        ],
-                        image: i == 0
-                            ? null
-                            : DecorationImage(
-                          image: AssetImage(trs['avatar']),
-                          fit: BoxFit.cover,
+                    width: 40,
+                    height: 40,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Repository.accentColor(context),
+                      boxShadow: [
+                        BoxShadow(
+                          offset: const Offset(0, 1),
+                          color: Colors.white.withOpacity(0.1),
+                          blurRadius: 2,
+                          spreadRadius: 1,
                         ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: i == 0
-                          ? Icon(trs['icon'],
-                          color: const Color(0xFFFF736C), size: 20)
-                          : const SizedBox()),
-                  title: Text(trs['name'],
-                      style: TextStyle(color: Repository.textColor(context), fontWeight: FontWeight.w500)),
-                  subtitle: Text(trs['date'],
-                      style: TextStyle(color: Repository.subTextColor(context))),
-                  trailing: Text(trs['amount'],
-                      style: const TextStyle(fontSize: 17, color: Colors.white)),
+                      ],
+                      image: i == 0
+                          ? null
+                          : DecorationImage(
+                              image: AssetImage(trs['avatar']),
+                              fit: BoxFit.cover,
+                            ),
+                      shape: BoxShape.circle,
+                    ),
+                    child: i == 0
+                        ? Icon(trs['icon'],
+                            color: const Color(0xFFFF736C), size: 20)
+                        : const SizedBox(),
+                  ),
+                  title: Text(
+                    trs['name'],
+                    style: TextStyle(
+                      color: Repository.textColor(context),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  subtitle: Text(
+                    trs['date'],
+                    style: TextStyle(color: Repository.subTextColor(context)),
+                  ),
+                  trailing: Text(
+                    trs['amount'],
+                    style: const TextStyle(fontSize: 17, color: Colors.white),
+                  ),
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );
@@ -238,81 +279,108 @@ class _StatsState extends State<Stats> {
 
   LineChartData mainData() {
     List<Color> gradientColors = [
-      Repository.selectedItemColor(context)
+      Repository.selectedItemColor(context),
     ];
+
     return LineChartData(
       gridData: FlGridData(
         show: false,
         drawVerticalLine: false,
         getDrawingHorizontalLine: (value) {
-          return FlLine(
+          return const FlLine(
             color: Colors.transparent,
             strokeWidth: 1,
           );
         },
         getDrawingVerticalLine: (value) {
-          return FlLine(
-            //color: Repository.selectedItemColor(context),
+          return const FlLine(
+            color: Colors.transparent,
             strokeWidth: 1,
           );
         },
       ),
       titlesData: FlTitlesData(
         show: true,
-        rightTitles: SideTitles(showTitles: false),
-        topTitles: SideTitles(showTitles: false),
-        bottomTitles: SideTitles(
-          showTitles: true,
-          reservedSize: 40,
-          interval: 1.1,
-          getTextStyles: (context, value) => const TextStyle(color: Colors.grey, fontSize: 17),
-          getTitles: (value) {
-            switch (value.toInt()) {
-              case 1:
-                return 'S';
-              case 2:
-                return 'M';
-              case 3:
-                return 'T';
-              case 4:
-                return 'W';
-              case 5:
-                return 'T';
-              case 6:
-                return 'F';
-              case 7:
-                return 'S';
-            }
-            return '';
-          },
-          margin: 15,
+        rightTitles: const AxisTitles(
+          sideTitles: SideTitles(showTitles: false),
         ),
-        leftTitles: SideTitles(
-          showTitles: false,
-          interval: 1,
-          getTextStyles: (context, value) => const TextStyle(
-            color: Color(0xff67727d),
-            fontWeight: FontWeight.bold,
-            fontSize: 15,
+        topTitles: const AxisTitles(
+          sideTitles: SideTitles(showTitles: false),
+        ),
+        bottomTitles: AxisTitles(
+          sideTitles: SideTitles(
+            showTitles: true,
+            reservedSize: 40,
+            interval: 1.1,
+            getTitlesWidget: (value, meta) {
+              String text = '';
+              switch (value.toInt()) {
+                case 1:
+                  text = 'S';
+                  break;
+                case 2:
+                  text = 'M';
+                  break;
+                case 3:
+                  text = 'T';
+                  break;
+                case 4:
+                  text = 'W';
+                  break;
+                case 5:
+                  text = 'T';
+                  break;
+                case 6:
+                  text = 'F';
+                  break;
+                case 7:
+                  text = 'S';
+                  break;
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(
+                  text,
+                  style: const TextStyle(color: Colors.grey, fontSize: 17),
+                ),
+              );
+            },
           ),
-          getTitles: (value) {
-            switch (value.toInt()) {
-              case 1:
-                return '10k';
-              case 3:
-                return '30k';
-              case 5:
-                return '50k';
-            }
-            return '';
-          },
-          reservedSize: 32,
-          margin: 12,
+        ),
+        leftTitles: AxisTitles(
+          sideTitles: SideTitles(
+            showTitles: false,
+            getTitlesWidget: (value, meta) {
+              String text = '';
+              switch (value.toInt()) {
+                case 1:
+                  text = '10k';
+                  break;
+                case 3:
+                  text = '30k';
+                  break;
+                case 5:
+                  text = '50k';
+                  break;
+              }
+              return Text(
+                text,
+                style: const TextStyle(
+                  color: Color(0xff67727d),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                ),
+              );
+            },
+          ),
         ),
       ),
       borderData: FlBorderData(
         show: false,
-        border: Border.all(color: Repository.selectedItemColor(context), width: 1),
+        border: Border.all(
+          color: Repository.selectedItemColor(context),
+          width: 1,
+        ),
       ),
       minX: 0,
       maxX: 9,
@@ -320,7 +388,7 @@ class _StatsState extends State<Stats> {
       maxY: 6,
       lineBarsData: [
         LineChartBarData(
-          spots: [
+          spots: const [
             FlSpot(0, 3),
             FlSpot(1.5, 3),
             FlSpot(3.5, 5),
@@ -330,22 +398,24 @@ class _StatsState extends State<Stats> {
             FlSpot(9, 3),
           ],
           isCurved: true,
-          colors: gradientColors,
+          gradient: LinearGradient(
+            colors: gradientColors,
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
           barWidth: 2.5,
           isStrokeCapRound: true,
-          dotData: FlDotData(
-            show: false,
-          ),
+          dotData: const FlDotData(show: false),
           belowBarData: BarAreaData(
-            //applyCutOffY: true,
-            //cutOffY: 100,
-            gradientFrom: const Offset(100, 10),
-            gradientTo: const Offset(100, 100),
             show: true,
-            colors: [
-              Repository.selectedItemColor(context).withOpacity(0.05),
-              Repository.selectedItemColor(context),
-            ],
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Repository.selectedItemColor(context).withOpacity(0.05),
+                Repository.selectedItemColor(context),
+              ],
+            ),
           ),
         ),
       ],

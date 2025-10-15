@@ -14,12 +14,13 @@ class CustomListTile extends StatelessWidget {
   final BuildContext context;
 
   const CustomListTile(
-      {Key? key, required this.icon,
-        required this.title,
-        this.callback,
-        required this.color,
-        this.isDarkMode,
-        required this.context}) : super(key: key);
+      {super.key,
+      required this.icon,
+      required this.title,
+      this.callback,
+      required this.color,
+      this.isDarkMode,
+      required this.context});
 
   @override
   Widget build(BuildContext context) {
@@ -42,18 +43,19 @@ class CustomListTile extends StatelessWidget {
           style: TextStyle(fontSize: 17, color: Repository.textColor(context))),
       trailing: isDarkMode == true
           ? CupertinoSwitch(
-        thumbColor: Styles.blueColor,
-        activeColor: Repository.activeColor(context),
-        trackColor: Repository.activeColor(context),
-        value: vm.isDark,
-        onChanged: (v) {
-          vm.setPref(v);
-          vm.getPref();
-          vm.setToDark();
-        },
-      )
+              thumbColor: Styles.blueColor,
+              activeTrackColor: Repository.activeColor(context),
+              inactiveTrackColor: Repository.activeColor(context),
+              value: vm.isDark,
+              onChanged: (v) {
+                vm.setPref(v);
+                vm.getPref();
+                vm.setToDark();
+              },
+            )
           : Icon(CupertinoIcons.arrow_right,
-          color: Repository.textColor(context)),
+              color: Repository.textColor(context)),
       onTap: callback,
-    );  }
+    );
+  }
 }

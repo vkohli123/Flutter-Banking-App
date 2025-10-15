@@ -11,7 +11,7 @@ import 'package:flutter_banking_app/widgets/my_app_bar.dart';
 import 'package:gap/gap.dart';
 
 class AddCard extends StatefulWidget {
-  const AddCard({Key? key}) : super(key: key);
+  const AddCard({super.key});
 
   @override
   _AddCardState createState() => _AddCardState();

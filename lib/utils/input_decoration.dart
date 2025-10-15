@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_banking_app/repo/repository.dart';
 import 'package:flutter_banking_app/utils/styles.dart';
 
-inputDecoration({String? text, IconData? prefixIcon, Widget? suffixIcon, required BuildContext context}) {
+InputDecoration inputDecoration({String? text, IconData? prefixIcon, Widget? suffixIcon, required BuildContext context}) {
   return InputDecoration(
       hintText: text,
       hintStyle: TextStyle(color: Repository.fieldColor(context)),

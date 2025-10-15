@@ -5,7 +5,7 @@ import 'package:flutter_banking_app/utils/layouts.dart';
 import 'package:flutter_banking_app/utils/size_config.dart';
 
 class PeopleSlider extends StatefulWidget {
-  const PeopleSlider({Key? key}) : super(key: key);
+  const PeopleSlider({super.key});
 
   @override
   _PeopleSliderState createState() => _PeopleSliderState();
@@ -27,10 +27,10 @@ class _PeopleSliderState extends State<PeopleSlider> {
     return _body(size.height, theme);
   }
 
-  _body(double height, ThemeData theme) {
-    double _height = height * 0.19;
+  SizedBox _body(double height, ThemeData theme) {
+    double height0 = height * 0.19;
     return SizedBox(
-      height: _height,
+      height: height0,
       child: ListView.builder(
         controller: controller,
         scrollDirection: Axis.horizontal,
@@ -68,7 +68,10 @@ class _PeopleSliderState extends State<PeopleSlider> {
                 const SizedBox(height: 8),
                 (index == currentPage)
                     ? Text(item['name'],
-                        style: TextStyle(color: Repository.textColor(context), fontSize: 16, fontWeight: FontWeight.w500))
+                        style: TextStyle(
+                            color: Repository.textColor(context),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500))
                     : const Text('')
               ],
             ),
